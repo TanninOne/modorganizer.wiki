@@ -4,4 +4,4 @@ This wiki is currently solely concerned with MO development. You can find a user
 
 Topics:
 
-- [Writing Mod Organizer Plugins](https://github.com/TanninOne/modorganizer/wiki/Writing-Mod-Organizer-Plugins#writing-mod-organizer-plugins)
+- [Writing Mod Organizer Plugins](https://github.com/TanninOne/modorganizer/wiki/Writing-Mod-Organizer-Plugins)
