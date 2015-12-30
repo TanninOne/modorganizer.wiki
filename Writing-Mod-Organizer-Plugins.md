@@ -241,7 +241,8 @@ bool HelloWorld::init(IOrganizer *organizer)
 QString HelloWorld::name() const
 {
   // the "internal" name of your plugin. This is the name under which it will show up in the settings dialog
-  return tr("Hello World");
+  // do NOT make this localizable
+  return "Hello World";
 }
 
 QString HelloWorld::author() const
@@ -331,7 +332,7 @@ class HelloWorld(mobase.IPluginTool):
         return True
 
     def name(self):
-        return self.tr("Hello World")
+        return "Hello World"
 
     def author(self):
         return "Tannin"
