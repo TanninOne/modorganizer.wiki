@@ -322,7 +322,9 @@ As you see you don't actually need to specify any meta data for the plugin but t
 #### Minimal (Python)
 
 ```python
-from PyQt5.QtGui import QIcon, QMessageBox
+from PyQt5.QtCore import QCoreApplication
+from PyQt5.QtGui import QIcon
+from PyQt5.QtWidgets import QMessageBox
 
 class HelloWorld(mobase.IPluginTool):
 	def __init__(self):
@@ -338,7 +340,7 @@ class HelloWorld(mobase.IPluginTool):
         return "Tannin"
 
     def description(self):
-        return self.tr("Gives a friendly greeting")
+        return self.__tr("Gives a friendly greeting")
 
     def version(self):
        return mobase.VersionInfo(1, 0, 0, mobase.ReleaseType.final)
@@ -350,10 +352,10 @@ class HelloWorld(mobase.IPluginTool):
         return []
 
     def displayName(self):
-        return self.tr("Hello World")
+        return self.__tr("Hello World")
 
     def tooltip(self):
-        return self.tr("Gives a friendly greeting")
+        return self.__tr("Gives a friendly greeting")
 
     def icon(self):
         return QIcon()
@@ -362,7 +364,10 @@ class HelloWorld(mobase.IPluginTool):
        self.__parentWidget = widget
 
     def display(self):
-	    QMessageBox.information(self.__parentWidget, self.tr("Hello"), self.tr("Hello World"))
+	    QMessageBox.information(self.__parentWidget, self.__tr("Hello"), self.__tr("Hello World"))
+
+    def __tr(self, str):
+        return QCoreApplication.translate("HelloWorld", str)
 
 def createPlugin():
 	return HelloWorld()
@@ -371,6 +376,7 @@ def createPlugin():
 You will notice that the code is largely the same as in C\+\+: you create a class that inherits from IPluginTool, then implement its functions. The comments from the C\+\+ code apply all the same.
 The main things to notice:
 - the python needs none of the Qt plugin boiler plate code
+- Otoh we declare our own __tr function. This is because the C++ class inheritance (IPluginTool inherits from QObject and thus has a tr function) is not carried over into python. This may be fixed in the future.
 - enums are named slightly differently in python
 - Unlike the C++ variant you need to implement setParentWidget. The code will always be the same: Just store the pointer for later use.
 - Do implement ALL functions from the plugin interface. Failing to do so will likely crash MO.
