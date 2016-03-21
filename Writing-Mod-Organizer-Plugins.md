@@ -328,7 +328,7 @@ from PyQt5.QtWidgets import QMessageBox
 
 class HelloWorld(mobase.IPluginTool):
 	def __init__(self):
-    	self.__parentWidget
+    	self.__parentWidget = None
 
     def init(self, organizer):
         return True
