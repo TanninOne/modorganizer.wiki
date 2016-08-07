@@ -327,7 +327,8 @@ from PyQt5.QtGui import QIcon
 from PyQt5.QtWidgets import QMessageBox
 
 class HelloWorld(mobase.IPluginTool):
-	def __init__(self):
+    def __init__(self):
+        super(HelloWorld, self).__init__()
     	self.__parentWidget = None
 
     def init(self, organizer):
